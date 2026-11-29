@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: scrs
+      POSTGRES_USER: scrs
+      POSTGRES_PASSWORD: scrs
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scrs -d scrs"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/scrs
+      DB_USERNAME: scrs
+      DB_PASSWORD: scrs
+      SEED_DEMO_USERS: "true"
+      # local demo only; set a real secret in production: openssl rand -base64 48
+      JWT_SECRET: ${JWT_SECRET:-ZGV2LW9ubHktc2VjcmV0LWNoYW5nZS1tZS1pbi1wcm9kdWN0aW9uLTAxMjM0NTY3ODk=}
+    volumes:
+      - uploads:/app/uploads
+
+volumes:
+  db-data:
+  uploads:

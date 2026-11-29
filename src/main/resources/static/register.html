@@ -2,26 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register | SRCS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | SCRS</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<div class="form-container">
-    <h2>Create New Account</h2>
-
-    <input type="text" id="name" placeholder="Full Name">
-    <input type="email" id="email" placeholder="Email">
-    <input type="text" id="studentId" placeholder="Student ID">
-    <input type="password" id="password" placeholder="Password">
-
-    <button onclick="register()">Create Account</button>
-
-    <p class="form-footer">
-        Already registered? <a href="login.html">Login</a>
-    </p>
-</div>
-
+<form class="form-container" onsubmit="event.preventDefault(); register();">
+    <h2>Create Student Account</h2>
+    <input type="text" id="firstName" placeholder="First name" required>
+    <input type="text" id="lastName" placeholder="Last name" required>
+    <input type="email" id="email" placeholder="Email" required autocomplete="email">
+    <input type="text" id="studentId" placeholder="Student ID (optional)">
+    <input type="password" id="password" placeholder="Password (min 8 characters)" minlength="8" required autocomplete="new-password">
+    <button type="submit">Create Account</button>
+    <p id="error" class="error"></p>
+    <p class="form-footer">Already registered? <a href="login.html">Login</a></p>
+</form>
 <script src="js/app.js"></script>
 </body>
 </html>

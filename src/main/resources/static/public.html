@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolved complaints | SCRS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <div class="logo"><a href="dashboard.html">SCRS</a></div>
+    <nav>
+        <a href="dashboard.html">Complaints</a>
+        <a href="public.html">Resolved</a>
+        <a href="create-complaint.html" data-role="STUDENT">+ New</a>
+        <span id="whoami" class="muted"></span>
+        <button class="btn-outline" onclick="logout()">Logout</button>
+    </nav>
+</header>
+<section class="dashboard">
+    <div class="page-head">
+        <h2>Resolved complaints</h2>
+    </div>
+    <p class="muted">Recently resolved issues from all students (authors hidden). Open one to rate how well it was handled.</p>
+    <div id="complaintsList"></div>
+    <div id="pager" class="pager"></div>
+</section>
+<script src="js/app.js"></script>
+<script>requireAuth().then(() => loadPublic(0));</script>
+</body>
+</html>

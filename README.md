@@ -1,321 +1,125 @@
-# Ala-Too Student Complaint Resolution System (SCRS)
+# Student Complaint Resolution System (SCRS)
 
-A comprehensive web-based complaint management system designed for universities to handle student complaints efficiently with voting and rating functionality.
+[![CI](https://github.com/kanavnb/Student-Complaint-Resolution-System-SCRS/actions/workflows/ci.yml/badge.svg)](https://github.com/kanavnb/Student-Complaint-Resolution-System-SCRS/actions/workflows/ci.yml)
 
-## 🎯 Features
+Web system for Ala-Too International University where students submit complaints (academic, facility,
+administration, IT), staff resolve them through a controlled workflow, and students confirm and rate the result.
 
-### Core Functionality
-- **User Authentication & Authorization**: JWT-based authentication with role-based access control
-- **Complaint Management**: Create, track, and manage complaints through their lifecycle
-- **Voting & Rating System**: Students can vote and rate complaint resolutions
-- **File Attachments**: Upload and manage supporting documents and images
-- **Real-time Status Updates**: Track complaint progress from submission to resolution
-- **Multi-role Support**: Students, Staff, and Administrators with different permissions
+**Stack:** Java 21 · Spring Boot 3.5 · Spring Security + JWT · Spring Data JPA / Hibernate · PostgreSQL ·
+springdoc OpenAPI · JUnit 5 + MockMvc · Docker Compose · GitHub Actions · vanilla JS frontend
 
-### User Roles
-- **Students**: Submit complaints, vote on resolutions, confirm completion
-- **Staff**: Review, assign, and update complaint status
-- **Administrators**: Full system access, user management, system configuration
+## Run it
 
-### Complaint Lifecycle
-1. **NEW**: Complaint submitted by student
-2. **ASSIGNED**: Complaint assigned to appropriate staff member
-3. **IN_PROGRESS**: Staff member is working on the complaint
-4. **RESOLUTION_ANNOUNCED**: Solution provided, awaiting student confirmation
-5. **CONFIRMED_BY_STUDENT**: Student confirms resolution is satisfactory
-6. **CLOSED**: Complaint officially closed
-
-## 🏗️ System Architecture
-
-### Backend (Java Spring Boot)
-```
-src/main/java/com/alaToo/scrs/
-├── config/           # Security and application configuration
-├── controller/       # REST API controllers
-├── dto/             # Data Transfer Objects
-├── entity/          # JPA entities
-├── repository/      # Data access layer
-├── security/        # JWT security components
-├── service/         # Business logic layer
-└── util/            # Utility classes
-```
-
-### Frontend
-```
-src/main/resources/static/
-├── index.html       # Main application interface
-├── css/
-│   └── style.css   # Comprehensive styling
-└── js/
-    └── app.js      # Frontend application logic
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Java 11 or higher
-- Maven 3.6+
-- H2 Database (included)
-
-### Installation & Running
-
-1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd scrs
+docker compose up --build
 ```
 
-2. **Build and run the application**
+Then open:
+
+- App: http://localhost:8080
+- API docs (Swagger UI): http://localhost:8080/swagger-ui.html
+
+Demo accounts (created only when `SEED_DEMO_USERS=true`, which `docker-compose.yml` sets). All use the password `password123`:
+
+| Role | Email |
+|---|---|
+| Student | student@alatoo.edu.kg |
+| Staff | staff@alatoo.edu.kg |
+| Admin | admin@alatoo.edu.kg |
+
+Run the tests (in-memory H2, no database needed):
+
 ```bash
-mvn spring-boot:run
+./mvnw test
 ```
 
-3. **Access the application**
-- Open your browser and go to: `http://localhost:8080`
-- The application will automatically create and initialize the database
+## Complaint workflow
 
-### Default Login Credentials
-
-**Administrator:**
-- Username: `admin`
-- Password: `admin123`
-
-**Staff Member:**
-- Username: `staff1`
-- Password: `staff123`
-
-**Student:**
-- Username: `student1`
-- Password: `student123`
-
-## 📊 API Documentation
-
-### Authentication Endpoints
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
-- `GET /api/auth/user` - Get current user info
-
-### Complaint Endpoints
-- `GET /api/complaints` - Get user's complaints
-- `POST /api/complaints` - Create new complaint
-- `GET /api/complaints/{id}` - Get specific complaint
-- `PUT /api/complaints/{id}` - Update complaint
-- `PUT /api/complaints/{id}/status` - Update complaint status
-- `PUT /api/complaints/{id}/confirm` - Confirm resolution
-- `GET /api/complaints/new` - Get new complaints (staff only)
-
-### Voting Endpoints
-- `POST /api/votes/{complaintId}` - Submit vote
-- `DELETE /api/votes/{complaintId}` - Remove vote
-- `GET /api/votes/{complaintId}` - Get votes for complaint
-- `GET /api/votes/{complaintId}/stats` - Get voting statistics
-
-### File Management Endpoints
-- `POST /api/files/upload/{complaintId}` - Upload file
-- `GET /api/files/{fileId}` - Download file
-- `GET /api/files/complaint/{complaintId}` - Get complaint files
-- `DELETE /api/files/{fileId}` - Delete file
-
-## 🗃️ Database Schema
-
-### Core Entities
-
-**Users**
-- Personal information and credentials
-- Role-based access control
-- Student ID for verification
-
-**Departments**
-- Academic, Facility, Administration, IT categories
-- Contact information and management
-
-**Complaints**
-- Complete complaint lifecycle tracking
-- File attachments support
-- Voting and rating integration
-
-**Complaint Votes**
-- 1-5 star rating system
-- User-vote relationship
-- Aggregate statistics
-
-**Complaint Files**
-- File storage metadata
-- Support for images, PDFs, documents
-- Security validation
-
-## 🎨 User Interface Features
-
-### Modern Design
-- Responsive layout for all devices
-- Gradient backgrounds and glass-morphism effects
-- Interactive components with hover effects
-- Toast notifications for user feedback
-
-### Navigation
-- Mobile-friendly hamburger menu
-- Role-based menu visibility
-- Quick access to key functions
-
-### Forms
-- Real-time validation
-- Multi-step forms for complex operations
-- File upload with drag-and-drop support
-- Department auto-population based on type
-
-### Dashboard
-- Real-time statistics
-- Visual complaint status indicators
-- Quick action buttons
-- Filtering and search capabilities
-
-## 🔒 Security Features
-
-### Authentication & Authorization
-- JWT token-based authentication
-- Role-based access control (RBAC)
-- Secure password hashing with BCrypt
-- CORS configuration for web access
-
-### Data Protection
-- Input validation and sanitization
-- SQL injection prevention
-- XSS protection
-- File upload security restrictions
-
-### API Security
-- Protected endpoints with JWT
-- Request rate limiting
-- Error handling without information leakage
-- Secure file serving
-
-## 🛠️ Technical Implementation
-
-### Backend Technologies
-- **Spring Boot 2.7+**: Application framework
-- **Spring Security**: Authentication and authorization
-- **Spring Data JPA**: Database operations
-- **H2 Database**: Embedded database for development
-- **JWT**: Token-based authentication
-- **Maven**: Dependency management
-
-### Frontend Technologies
-- **HTML5**: Semantic markup
-- **CSS3**: Modern styling with flexbox/grid
-- **Vanilla JavaScript**: Client-side functionality
-- **Font Awesome**: Icon library
-- **Responsive Design**: Mobile-first approach
-
-### Architecture Patterns
-- **MVC Pattern**: Clear separation of concerns
-- **Repository Pattern**: Data access abstraction
-- **Service Layer**: Business logic encapsulation
-- **DTO Pattern**: Data transfer optimization
-
-## 📈 Performance Features
-
-### Optimization
-- Lazy loading for large datasets
-- Efficient database queries with JPA
-- Caching strategies for frequently accessed data
-- Optimized file serving
-
-### Scalability
-- Stateless authentication
-- Horizontal scaling ready
-- Database connection pooling
-- Memory-efficient file handling
-
-## 🔧 Configuration
-
-### Application Properties
-Key configurations in `application.properties`:
-- Database connection settings
-- JWT token configuration
-- File upload limits
-- CORS origins
-
-### Environment Variables
-- `JWT_SECRET`: Secret key for JWT signing
-- `JWT_EXPIRATION`: Token expiration time
-- `UPLOAD_DIR`: File upload directory
-
-## 🧪 Testing
-
-### Manual Testing Checklist
-- [ ] User registration and login
-- [ ] Complaint creation and management
-- [ ] File upload and download
-- [ ] Voting and rating system
-- [ ] Status updates by staff
-- [ ] Resolution confirmation by students
-- [ ] Role-based access control
-- [ ] Mobile responsiveness
-
-### Test Scenarios
-1. **Student Journey**: Register → Login → Submit Complaint → Vote on Resolution
-2. **Staff Journey**: Login → Review Complaints → Update Status → Announce Resolution
-3. **Admin Journey**: Login → Manage Users → System Configuration → Generate Reports
-
-## 🚀 Deployment
-
-### Production Considerations
-1. **Database**: Switch to PostgreSQL or MySQL
-2. **File Storage**: Use cloud storage (AWS S3, etc.)
-3. **Security**: Update JWT secrets and HTTPS configuration
-4. **Monitoring**: Add logging and monitoring tools
-5. **Backup**: Implement regular database backups
-
-### Docker Deployment
-```dockerfile
-FROM openjdk:11-jre-slim
-COPY target/scrs.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+NEW ──assign──▶ ASSIGNED ──start──▶ IN_PROGRESS ──resolve──▶ RESOLUTION_ANNOUNCED ──accept──▶ CONFIRMED_BY_STUDENT ──close──▶ CLOSED
+                                         ▲                            │
+                                         └────────reject──────────────┘
 ```
 
-## 📝 Contributing
+- The allowed transitions live in one place: `ComplaintStatus.canTransitionTo`. Each action is its own endpoint
+  (`/assign`, `/start`, `/resolve`, `/confirm`, `/close`), so the client never sets a status directly.
+- If the student doesn't pick a department, the complaint is **routed automatically** by its type.
+- Every transition is written to a **status history** with who changed it and why.
+- Resolved complaints appear in a **public list without the author's name**, where students rate the resolution
+  from 1 to 5. Each student gets one vote per complaint, and voting again updates it.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+## Roles and access rules
 
-## 📄 License
+| Action | Student | Staff | Admin |
+|---|---|---|---|
+| Submit, edit while NEW | own | – | – |
+| View | own and resolved (anonymized) | all | all |
+| Assign / reassign | – | ✓ | ✓ |
+| Start work, announce resolution | – | if assigned | ✓ |
+| Accept / reject resolution | own | – | – |
+| Close | – | ✓ | ✓ |
+| Delete | own, while NEW | – | ✓ |
+| Attachments | own complaint | ✓ | ✓ |
+| Manage users' roles and departments | – | – | ✓ |
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Self-registration always creates a **STUDENT**. Staff and admins are promoted by an admin
+(`PATCH /api/admin/users/{id}/role`).
 
-## 🤝 Support
+## API overview
 
-For support and questions:
-- Create an issue in the repository
-- Contact the development team
-- Check the documentation
+| Method | Path | Description |
+|---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | Returns a JWT |
+| GET | `/api/users/me` | Current user |
+| GET | `/api/complaints?status=&type=&assignedToMe=&page=&size=` | Paged list (own for students, all for staff) |
+| GET | `/api/complaints/public` | Resolved complaints, anonymized |
+| GET | `/api/complaints/stats` | Counts by status (staff) |
+| POST | `/api/complaints` | Submit |
+| GET / PUT / DELETE | `/api/complaints/{id}` | Details with history, files and rating / edit / delete |
+| POST | `/api/complaints/{id}/assign`, `/start`, `/resolve`, `/confirm`, `/close` | Workflow |
+| PUT / DELETE | `/api/complaints/{id}/vote` | Rate 1–5 / remove rating |
+| POST / GET | `/api/complaints/{id}/files` | Upload (JPG, PNG, GIF, PDF, TXT, DOC, DOCX, ≤10 MB, ≤5 per complaint) / list |
+| GET / DELETE | `/api/complaints/{id}/files/{fileId}` | Download / delete |
+| GET | `/api/departments`, `/api/users/staff` | Lookups for forms |
+| * | `/api/admin/users`, `/api/admin/departments` | Admin only |
 
-## 🎯 Future Enhancements
+Errors use the RFC 7807 `ProblemDetail` format. Validation errors list each field under `errors`.
 
-### Planned Features
-- [ ] Email notifications for status changes
-- [ ] Advanced reporting and analytics
-- [ ] Mobile application (React Native)
-- [ ] Integration with university systems
-- [ ] AI-powered complaint categorization
-- [ ] Real-time chat support
-- [ ] Multi-language support
-- [ ] Advanced search and filtering
+## Design notes
 
-### Technical Improvements
-- [ ] Unit and integration tests
-- [ ] Performance monitoring
-- [ ] API documentation (Swagger)
-- [ ] CI/CD pipeline
-- [ ] Microservices architecture
-- [ ] GraphQL API support
+- **Layers:** controller → service → repository. Controllers only map HTTP and services hold every business rule
+  and permission check. Entities never leave the service layer, and responses are Java `record` DTOs, so password
+  hashes and lazy relations are never serialized.
+- **Security:** stateless JWT (HS256). The user's role is read from the database on each request, not from
+  the token, so a role change applies immediately. BCrypt password hashing. The secret comes from `JWT_SECRET`.
+- **Queries:** list screens use one JPQL query with optional filters, plus `@EntityGraph` to avoid N+1 queries.
+  `open-in-view` is disabled.
+- **Files:** stored on disk under random UUID names (no user input in paths), with type and size checks.
+  If the database transaction rolls back, the file on disk is deleted too.
+- **Tests:** an integration test suite covers the full lifecycle, access control between students, role
+  escalation on registration, validation, rating and file permissions. Unit tests cover the transition rules.
 
----
+## Configuration
 
-**Built with ❤️ for Ala-Too International University**
+| Variable | Default | Purpose |
+|---|---|---|
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | local `scrs` database | PostgreSQL connection |
+| `JWT_SECRET` | dev-only value | Base64, ≥ 32 bytes. Generate with `openssl rand -base64 48` |
+| `JWT_TTL` | `24h` | Token lifetime |
+| `UPLOAD_DIR` | `uploads` | Attachment storage |
+| `SEED_DEMO_USERS` | `false` | Create the three demo accounts |
 
-*Empowering students to voice their concerns and building a better campus together.*
-# Student-Complaint-Resolution-System-SCRS
+## Project structure
+
+```
+src/main/java/kg/alatoo/scrs
+├── config/       security, OpenAPI, demo data seeding
+├── security/     JWT service and request filter
+├── controller/   REST endpoints
+├── service/      business rules and permissions
+├── repository/   Spring Data JPA
+├── entity/       JPA entities, workflow enum
+├── dto/          request/response records
+└── exception/    ApiException and the global handler
+src/main/resources/static   frontend (HTML, CSS, JS)
+```
